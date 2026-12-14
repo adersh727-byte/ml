@@ -42,56 +42,76 @@ HTML = """
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Multi-Device Student Portal</title>
+    <title>Student Form</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
-        body { font-family: system-ui, sans-serif; background: #f0f2f5; margin: 0; padding: 16px; }
-        .box { max-width: 520px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
-        h2 { margin-top: 0; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
-        label { font-size: 13px; font-weight: 600; display: block; margin-top: 8px; }
-        input, select { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
-        button { width: 100%; margin-top: 16px; padding: 11px; background: #1565C0; color: #fff; border: none; border-radius: 6px; font-size: 15px; cursor: pointer; }
-        .msg { padding: 10px; border-radius: 5px; margin-bottom: 12px; background: #e3f2fd; color: #0d47a1; font-size: 14px; }
-        .err { background: #ffebee; color: #b71c1c; }
-        .links { display: flex; gap: 10px; margin-top: 14px; }
-        .links a { flex: 1; text-align: center; padding: 9px; border-radius: 6px; color: #fff; text-decoration: none; font-size: 14px; }
+        body { font-family: Arial, sans-serif; max-width: 450px; margin: 25px auto; padding: 15px; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select { width: 100%; padding: 7px; margin-top: 4px; box-sizing: border-box; }
+        button { width: 100%; margin-top: 15px; padding: 10px; background: #2b6cb0; color: white; border: none; cursor: pointer; }
+        .msg { padding: 8px; margin-bottom: 10px; background: #e6f4ea; color: #1e4620; }
+        .err { background: #fce8e6; color: #a50e0e; }
+        .links { margin-top: 15px; text-align: center; }
+        .links a { margin: 0 10px; }
     </style>
 </head>
 <body>
-<div class="box">
-    <h2>Student Registration Portal</h2>
+    <h2>Student Entry Form</h2>
     {% if msg %}<div class="msg {{ 'err' if is_err else '' }}">{{ msg }}</div>{% endif %}
+
     <form method="POST">
-        <div class="grid">
-            <div><label>1. Student ID *</label><input type="number" name="student_id" min="1" required></div>
-            <div><label>2. Roll No *</label><input type="text" name="roll_no" placeholder="24CS101" required></div>
-            <div><label>3. Full Name *</label><input type="text" name="full_name" minlength="2" maxlength="60" required></div>
-            <div><label>4. Gender *</label>
-                <select name="gender" required>
-                    <option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option>
-                </select>
-            </div>
-            <div><label>5. Date of Birth *</label><input type="date" name="dob" required></div>
-            <div><label>6. Department *</label>
-                <select name="dept" required>
-                    <option>CSE</option><option>ECE</option><option>EEE</option><option>MECH</option><option>CIVIL</option><option>IT</option><option>AI&DS</option>
-                </select>
-            </div>
-            <div><label>7. Semester (1-8) *</label><input type="number" name="semester" min="1" max="8" required></div>
-            <div><label>8. Email *</label><input type="email" name="email" required></div>
-            <div><label>9. Phone (10 digits) *</label><input type="text" name="phone" pattern="[0-9]{10}" maxlength="10" required></div>
-            <div><label>10. Marks (1-100) *</label><input type="number" name="marks" min="1" max="100" step="0.1" required></div>
-            <div><label>11. Attendance % (0-100) *</label><input type="number" name="attendance" min="0" max="100" step="0.1" required></div>
-        </div>
-        <button type="submit">Submit Record</button>
+        <label>Student ID</label>
+        <input type="number" name="student_id" min="1" required>
+
+        <label>Roll No</label>
+        <input type="text" name="roll_no" placeholder="e.g. 24CS101" required>
+
+        <label>Full Name</label>
+        <input type="text" name="full_name" minlength="2" maxlength="60" required>
+
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Date of Birth</label>
+        <input type="date" name="dob" required>
+
+        <label>Department</label>
+        <select name="dept" required>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+            <option>IT</option>
+            <option>AI&DS</option>
+        </select>
+
+        <label>Semester (1-8)</label>
+        <input type="number" name="semester" min="1" max="8" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Phone (10 digits)</label>
+        <input type="text" name="phone" pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>Marks (1-100)</label>
+        <input type="number" name="marks" min="1" max="100" step="0.1" required>
+
+        <label>Attendance % (0-100)</label>
+        <input type="number" name="attendance" min="0" max="100" step="0.1" required>
+
+        <button type="submit">Submit</button>
     </form>
+
     <div class="links">
-        <a href="/json" style="background:#6A1B9A;">Export JSON</a>
-        <a href="/csv" style="background:#2E7D32;">Export CSV</a>
+        <a href="/json">View JSON</a> |
+        <a href="/csv">Download CSV</a>
     </div>
-</div>
 </body>
 </html>
 """
